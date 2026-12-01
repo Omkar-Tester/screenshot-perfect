@@ -291,6 +291,7 @@ export type Database = {
         Row: {
           amount: number
           created_at: string
+          electricity_component: number
           id: string
           invoice_id: string
           notes: string | null
@@ -298,12 +299,14 @@ export type Database = {
           payment_method: Database["public"]["Enums"]["payment_method"]
           property_id: string
           recorded_by: string | null
+          rent_component: number
           tenant_id: string
           transaction_reference: string | null
         }
         Insert: {
           amount: number
           created_at?: string
+          electricity_component?: number
           id?: string
           invoice_id: string
           notes?: string | null
@@ -311,12 +314,14 @@ export type Database = {
           payment_method: Database["public"]["Enums"]["payment_method"]
           property_id: string
           recorded_by?: string | null
+          rent_component?: number
           tenant_id: string
           transaction_reference?: string | null
         }
         Update: {
           amount?: number
           created_at?: string
+          electricity_component?: number
           id?: string
           invoice_id?: string
           notes?: string | null
@@ -324,6 +329,7 @@ export type Database = {
           payment_method?: Database["public"]["Enums"]["payment_method"]
           property_id?: string
           recorded_by?: string | null
+          rent_component?: number
           tenant_id?: string
           transaction_reference?: string | null
         }

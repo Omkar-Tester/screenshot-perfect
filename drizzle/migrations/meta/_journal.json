@@ -8,6 +8,34 @@
       "when": 1796046339781,
       "tag": "0000_create_rental_management_core",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796112130432,
+      "tag": "0001_index_rental_relationships",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796112187217,
+      "tag": "0002_allocate_payments_to_invoice_charges",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796112212998,
+      "tag": "0003_protect_invoice_payment_balances",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796112227267,
+      "tag": "0004_serialize_invoice_payment_checks",
+      "breakpoints": true
     }
   ]
 }
