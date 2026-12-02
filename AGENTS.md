@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Apartment rental app architecture
+
+- Keep rental records in Lovable Cloud and enforce property/tenant access with database RLS because route guards protect screens, not data operations.
+- Keep account roles separate from editable profile details because user-editable profile fields must never grant privileges.
+- Keep rental routes under the TanStack pathless authenticated layout and use a shared rental query module because navigation and cache invalidation span multiple operations screens.
+- Enforce money, occupancy, and meter invariants in database rules as well as testable domain functions because UI checks alone cannot protect concurrent or direct writes.
