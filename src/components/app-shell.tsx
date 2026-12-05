@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import {
   Activity,
@@ -54,7 +54,7 @@ function roleTitle(role: RentalUser["role"]) {
   return "Tenant";
 }
 
-export function AppShell({ user, children }: { user: RentalUser; children: React.ReactNode }) {
+export function AppShell({ user, children }: { user: RentalUser; children: ReactNode }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const queryClient = useQueryClient();
