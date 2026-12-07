@@ -22,19 +22,10 @@ import { supabase } from "@/integrations/supabase/client";
 const mainNav = [
   { to: "/dashboard", label: "Overview", icon: House },
   { to: "/properties", label: "Properties", icon: Building2 },
-  { to: "/tenants", label: "Tenants", icon: Users },
-  { to: "/billing", label: "Billing & meters", icon: Gauge },
-  { to: "/agreements", label: "Agreements", icon: FileText },
-  { to: "/maintenance", label: "Maintenance", icon: Activity },
-  { to: "/reports", label: "Reports", icon: BarChart3 },
-  { to: "/team", label: "People & access", icon: Users, adminOnly: true },
 ] as const;
 
 const tenantNav = [
   { to: "/dashboard", label: "My overview", icon: House },
-  { to: "/billing", label: "My bills", icon: ReceiptText },
-  { to: "/agreements", label: "My agreement", icon: FileText },
-  { to: "/maintenance", label: "Maintenance", icon: Activity },
 ] as const;
 
 const titles: Record<string, string> = {

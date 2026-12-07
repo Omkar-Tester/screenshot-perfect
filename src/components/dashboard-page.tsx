@@ -1,13 +1,13 @@
-import { useMemo } from "react";
+import { useMemo, type ReactNode } from "react";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { ArrowDownRight, ArrowUpRight, Building2, CircleDollarSign, Gauge, Users } from "lucide-react";
+import { Activity, ArrowDownRight, ArrowUpRight, Building2, CircleDollarSign, Gauge, Users } from "lucide-react";
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
 import { EmptyState, getInvoiceSummary, Money, PageHeading, SectionHeading, StatusPill } from "@/components/feature-shared";
 import { invoicesQuery, maintenanceQuery, paymentsQuery, propertiesQuery, roomsQuery, tenantsQuery } from "@/lib/rental-data";
 import { useRentalUser } from "@/lib/app-context";
 
-function Metric({ label, value, note, icon: Icon, tone = "navy" }: { label: string; value: string; note: string; icon: typeof Building2; tone?: "navy" | "green" | "amber" }) {
+function Metric({ label, value, note, icon: Icon, tone = "navy" }: { label: string; value: ReactNode; note: string; icon: typeof Building2; tone?: "navy" | "green" | "amber" }) {
   const toneClass = tone === "green" ? "bg-success-soft text-success" : tone === "amber" ? "bg-warning-soft text-warning" : "bg-secondary text-secondary-foreground";
   return (
     <article className="metric-surface p-5 sm:p-6">
