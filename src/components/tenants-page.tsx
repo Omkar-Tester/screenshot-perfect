@@ -24,11 +24,11 @@ export function TenantsPage() {
   async function add(e: FormEvent) {
     e.preventDefault();
     const room = rooms.find((r) => r.id === form.room_id);
-    if (!room) return toast.error("Choose a room");
+    if (!room) { toast.error("Choose a room"); return; }
     setBusy(true);
     const { error } = await supabase.from("tenants").insert({ ...form, email: form.email || null, property_id: room.property_id, status: "active" });
     setBusy(false);
-    if (error) return toast.error(error.message.includes("unique") ? "That room already has an active tenant" : error.message);
+    if (error) { toast.error(error.message.includes("unique") ? "That room already has an active tenant" : error.message); return; }
     toast.success("Tenant added");
     setForm(empty);
     await invalidateRentalData(qc);
@@ -36,7 +36,7 @@ export function TenantsPage() {
 
   async function moveOut(id: string) {
     const { error } = await supabase.from("tenants").update({ status: "moved_out", move_out_date: new Date().toISOString().slice(0, 10) }).eq("id", id);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success("Tenant moved out");
     await invalidateRentalData(qc);
   }

@@ -1,6 +1,5 @@
 # Apartment Rental Management
 
-- [ ] Build the rental workspace: dashboard, properties/rooms, tenants, rent and electricity bills, agreements, maintenance, reports, and account roles.
-- [ ] Add Lovable Cloud sign-in, user profiles, secure Admin/Property Manager/Tenant access, and private rental documents.
-- [ ] Finish manual cash, bank-transfer, and UPI tracking; online Razorpay checkout is blocked because its connection was declined.
-- [ ] Verify the signed-in workspace and key billing calculations end to end.
+- [x] Sign-in, profiles, roles, properties/rooms, tenants, billing with meters and payments, maintenance.
+- [ ] Agreements & document uploads screen, expenses/reports screen, People & access (role assignment) screen.
+- [ ] Online Razorpay checkout — waits on merchant connection (declined earlier).

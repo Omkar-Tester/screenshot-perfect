@@ -33,9 +33,9 @@ export function BillingPage() {
 
   async function generate(e: FormEvent) {
     e.preventDefault();
-    if (!room) return toast.error("Choose a room");
+    if (!room) { toast.error("Choose a room"); return; }
     const tenant = tenants.find((t) => t.room_id === room.id && t.status === "active");
-    if (!tenant) return toast.error("This room has no active tenant");
+    if (!tenant) { toast.error("This room has no active tenant"); return; }
     try {
       const month = normalizeBillingMonth(bill.month);
       const calc = calculateElectricityBill(previous, Number(bill.current), room.electricity_rate);
@@ -55,7 +55,7 @@ export function BillingPage() {
   async function record(e: FormEvent) {
     e.preventDefault();
     const inv = invoices.find((i) => i.id === pay.invoice_id);
-    if (!inv) return toast.error("Choose an invoice");
+    if (!inv) { toast.error("Choose an invoice"); return; }
     try {
       const s = getInvoiceSummary(inv, payments);
       const a = allocatePayment(Number(pay.amount), s.rentBalance, s.electricityBalance, pay.scope);
@@ -72,7 +72,7 @@ export function BillingPage() {
   function exportCsv() {
     downloadCsv("invoices.csv", invoices.map((i) => {
       const s = getInvoiceSummary(i, payments);
-      return { month: i.billing_month.slice(0, 7), room: roomName(i.room_id), tenant: tenantName(i.tenant_id), rent: i.rent_amount, units: i.electricity_units, electricity: i.electricity_amount, total: s.total, paid: s.paid, balance: s.balance, status: s.status };
+      return { month: i.billing_month.slice(0, 7), room: roomName(i.room_id), tenant: tenantName(i.tenant_id), rent: i.rent_amount, units: i.electricity_units, electricity: i.electricity_amount, total: (s.totalPaid + s.balanceDue), paid: s.totalPaid, balance: s.balanceDue, status: s.status };
     }));
   }
 
@@ -92,7 +92,7 @@ export function BillingPage() {
           </form>
           <form onSubmit={record} className="grid gap-4 rounded-lg border bg-card p-5">
             <SectionHeading title="Record payment" note="Cash, bank transfer or UPI. Partial payments are allowed." />
-            <Field label="Invoice"><select required className={sel} value={pay.invoice_id} onChange={(e) => setPay({ ...pay, invoice_id: e.target.value })}><option value="">Select unpaid invoice</option>{open.map((i) => <option key={i.id} value={i.id}>Room {roomName(i.room_id)} · {monthLabel(i.billing_month)} · due ₹{getInvoiceSummary(i, payments).balance}</option>)}</select></Field>
+            <Field label="Invoice"><select required className={sel} value={pay.invoice_id} onChange={(e) => setPay({ ...pay, invoice_id: e.target.value })}><option value="">Select unpaid invoice</option>{open.map((i) => <option key={i.id} value={i.id}>Room {roomName(i.room_id)} · {monthLabel(i.billing_month)} · due ₹{getInvoiceSummary(i, payments).balanceDue}</option>)}</select></Field>
             <div className="grid gap-4 sm:grid-cols-3">
               <Field label="Amount (₹)"><Input type="number" min={1} step="0.01" required value={pay.amount} onChange={(e) => setPay({ ...pay, amount: e.target.value })} /></Field>
               <Field label="Method"><select className={sel} value={pay.method} onChange={(e) => setPay({ ...pay, method: e.target.value as Enums<"payment_method"> })}><option value="cash">Cash</option><option value="bank_transfer">Bank transfer</option><option value="upi">UPI</option></select></Field>
@@ -112,7 +112,7 @@ export function BillingPage() {
               <tr key={i.id} className="border-t">
                 <td className="p-3">{monthLabel(i.billing_month)}</td><td className="p-3">{roomName(i.room_id)}</td><td className="p-3">{tenantName(i.tenant_id)}</td>
                 <td className="p-3"><Money amount={i.rent_amount} /></td><td className="p-3"><Money amount={i.electricity_amount} /> <span className="text-xs text-muted-foreground">({i.electricity_units} u)</span></td>
-                <td className="p-3 font-semibold"><Money amount={s.total} /></td><td className="p-3"><Money amount={s.paid} /></td><td className="p-3"><Money amount={s.balance} /></td><td className="p-3"><StatusPill status={s.status} /></td>
+                <td className="p-3 font-semibold"><Money amount={(s.totalPaid + s.balanceDue)} /></td><td className="p-3"><Money amount={s.totalPaid} /></td><td className="p-3"><Money amount={s.balanceDue} /></td><td className="p-3"><StatusPill status={s.status} /></td>
               </tr>); })}</tbody>
           </table>
         )}

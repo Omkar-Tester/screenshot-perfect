@@ -21,9 +21,9 @@ export function MaintenancePage() {
   async function add(e: FormEvent) {
     e.preventDefault();
     const room = rooms.find((r) => r.id === form.room_id);
-    if (!room) return toast.error("Choose a room");
+    if (!room) { toast.error("Choose a room"); return; }
     const { error } = await supabase.from("maintenance_requests").insert({ ...form, property_id: room.property_id, submitted_by: user.id });
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     toast.success("Request logged");
     setForm({ room_id: "", title: "", description: "" });
     await invalidateRentalData(qc);
@@ -31,7 +31,7 @@ export function MaintenancePage() {
 
   async function setStatus(id: string, status: Enums<"maintenance_status">) {
     const { error } = await supabase.from("maintenance_requests").update({ status, resolved_on: status === "resolved" ? new Date().toISOString().slice(0, 10) : null }).eq("id", id);
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     await invalidateRentalData(qc);
   }
 
