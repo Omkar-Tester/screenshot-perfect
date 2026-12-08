@@ -9,7 +9,7 @@ import { supabase } from "@/integrations/supabase/client";
 import type { Enums } from "@/integrations/supabase/types";
 import { useRentalUser } from "@/lib/app-context";
 import { invalidateRentalData, invoicesQuery, paymentsQuery, readingsQuery, roomsQuery, tenantsQuery } from "@/lib/rental-data";
-import { allocatePayment, calculateElectricityBill, normalizeBillingMonth, type PaymentScope } from "@/lib/rental-domain";
+import { allocatePayment, calculateElectricityBill, calculateElectricityBillFromSavedReading, normalizeBillingMonth, type PaymentScope } from "@/lib/rental-domain";
 
 const sel = "h-10 rounded-md border bg-background px-3";
 
@@ -38,10 +38,26 @@ export function BillingPage() {
     if (!tenant) { toast.error("This room has no active tenant"); return; }
     try {
       const month = normalizeBillingMonth(bill.month);
-      const calc = calculateElectricityBill(previous, Number(bill.current), room.electricity_rate);
       setBusy(true);
-      const { error: rErr } = await supabase.from("meter_readings").insert({ room_id: room.id, property_id: room.property_id, billing_month: month, previous_reading: previous, current_reading: Number(bill.current), rate_per_unit: room.electricity_rate, recorded_by: user.id });
-      if (rErr) throw new Error(rErr.message.includes("unique") || rErr.message.includes("duplicate") ? "A reading for this month already exists" : rErr.message);
+      const { data: savedReading, error: readingLookupError } = await supabase
+        .from("meter_readings")
+        .select("previous_reading,current_reading,rate_per_unit")
+        .eq("room_id", room.id)
+        .eq("billing_month", month)
+        .maybeSingle();
+      if (readingLookupError) throw new Error(readingLookupError.message);
+      const currentReading = Number(bill.current);
+      const calc = savedReading
+        ? calculateElectricityBillFromSavedReading({
+            previousReading: Number(savedReading.previous_reading),
+            currentReading: Number(savedReading.current_reading),
+            ratePerUnit: Number(savedReading.rate_per_unit),
+          }, currentReading)
+        : calculateElectricityBill(previous, currentReading, room.electricity_rate);
+      if (!savedReading) {
+        const { error: rErr } = await supabase.from("meter_readings").insert({ room_id: room.id, property_id: room.property_id, billing_month: month, previous_reading: previous, current_reading: currentReading, rate_per_unit: room.electricity_rate, recorded_by: user.id });
+        if (rErr) throw new Error(rErr.message.includes("unique") || rErr.message.includes("duplicate") ? "A reading for this month already exists. Refresh the page and try again." : rErr.message);
+      }
       const due = new Date(`${month}T00:00:00`); due.setDate(10);
       const { error } = await supabase.from("invoices").insert({ room_id: room.id, property_id: room.property_id, tenant_id: tenant.id, billing_month: month, rent_amount: room.monthly_rent, electricity_units: calc.units, electricity_rate: room.electricity_rate, electricity_amount: calc.charge, due_date: due.toISOString().slice(0, 10), created_by: user.id });
       if (error) throw new Error(error.message.includes("unique") || error.message.includes("duplicate") ? "An invoice for this room and month already exists" : error.message);

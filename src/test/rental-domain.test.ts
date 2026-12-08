@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   allocatePayment,
   calculateElectricityBill,
+  calculateElectricityBillFromSavedReading,
   calculateInvoiceBalance,
   canActivateTenant,
   shouldGenerateInvoice,
@@ -17,6 +18,22 @@ describe("rental business rules", () => {
     expect(() => calculateElectricityBill(1350, 1250, 8)).toThrow(
       "Current reading cannot be lower than the previous reading",
     );
+  });
+
+  it("reuses a saved meter reading when retrying invoice generation", () => {
+    expect(calculateElectricityBillFromSavedReading({
+      previousReading: 2427,
+      currentReading: 5656,
+      ratePerUnit: 12,
+    }, 5656)).toEqual({ units: 3229, charge: 38748 });
+  });
+
+  it("does not generate from a different value than the saved meter reading", () => {
+    expect(() => calculateElectricityBillFromSavedReading({
+      previousReading: 2427,
+      currentReading: 5656,
+      ratePerUnit: 12,
+    }, 5657)).toThrow("A reading of 5656 is already saved for this month");
   });
 
   it("allows only one active tenant in a room", () => {

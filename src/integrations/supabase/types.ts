@@ -26,6 +26,7 @@ export type Database = {
           property_id: string
           recorded_by: string | null
         }
+        ComputedFields: never
         Insert: {
           amount: number
           category?: string
@@ -88,6 +89,7 @@ export type Database = {
           tenant_id: string
           total_amount: number | null
         }
+        ComputedFields: never
         Insert: {
           billing_month: string
           created_at?: string
@@ -101,7 +103,7 @@ export type Database = {
           rent_amount: number
           room_id: string
           tenant_id: string
-          total_amount?: number | null
+          total_amount?: never
         }
         Update: {
           billing_month?: string
@@ -116,7 +118,7 @@ export type Database = {
           rent_amount?: number
           room_id?: string
           tenant_id?: string
-          total_amount?: number | null
+          total_amount?: never
         }
         Relationships: [
           {
@@ -164,6 +166,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string
@@ -237,31 +240,32 @@ export type Database = {
           room_id: string
           units_consumed: number | null
         }
+        ComputedFields: never
         Insert: {
           billing_month: string
           created_at?: string
           current_reading: number
-          electricity_charges?: number | null
+          electricity_charges?: never
           id?: string
           previous_reading?: number
           property_id: string
           rate_per_unit: number
           recorded_by?: string | null
           room_id: string
-          units_consumed?: number | null
+          units_consumed?: never
         }
         Update: {
           billing_month?: string
           created_at?: string
           current_reading?: number
-          electricity_charges?: number | null
+          electricity_charges?: never
           id?: string
           previous_reading?: number
           property_id?: string
           rate_per_unit?: number
           recorded_by?: string | null
           room_id?: string
-          units_consumed?: number | null
+          units_consumed?: never
         }
         Relationships: [
           {
@@ -303,6 +307,7 @@ export type Database = {
           tenant_id: string
           transaction_reference: string | null
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string
@@ -374,6 +379,7 @@ export type Database = {
           phone: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           avatar_path?: string | null
           created_at?: string
@@ -407,6 +413,7 @@ export type Database = {
           state: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           address: string
           city: string
@@ -448,6 +455,7 @@ export type Database = {
           property_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -492,6 +500,7 @@ export type Database = {
           tenant_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -559,6 +568,7 @@ export type Database = {
           security_deposit: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           area_sqft?: number
           created_at?: string
@@ -614,6 +624,7 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string | null
@@ -677,6 +688,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string

@@ -39,6 +39,16 @@ export function calculateElectricityBill(
   return { units, charge: roundCurrency(units * ratePerUnit) };
 }
 
+export function calculateElectricityBillFromSavedReading(
+  reading: { previousReading: number; currentReading: number; ratePerUnit: number },
+  enteredCurrentReading: number,
+): ElectricityCalculation {
+  if (enteredCurrentReading !== reading.currentReading) {
+    throw new Error(`A reading of ${reading.currentReading} is already saved for this month. Use that reading to generate the invoice.`);
+  }
+  return calculateElectricityBill(reading.previousReading, reading.currentReading, reading.ratePerUnit);
+}
+
 export function canActivateTenant(activeTenantsForRoom: number): boolean {
   return Number.isInteger(activeTenantsForRoom) && activeTenantsForRoom === 0;
 }

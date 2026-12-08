@@ -36,6 +36,13 @@
       "when": 1796112227267,
       "tag": "0004_serialize_invoice_payment_checks",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796716719636,
+      "tag": "0005_allow_managers_to_create_invoices",
+      "breakpoints": true
     }
   ]
 }
