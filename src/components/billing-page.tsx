@@ -83,24 +83,36 @@ export function BillingPage() {
       <PageHeading eyebrow="Money" title="Billing & meters" description="Monthly rent and electricity are billed as separate items. Electricity = (current − previous reading) × rate." action={invoices.length ? <Button variant="outline" onClick={exportCsv}>Export CSV</Button> : null} />
       {manager ? (
         <div className="mb-8 grid gap-5 lg:grid-cols-2">
-          <form onSubmit={generate} className="grid gap-4 rounded-lg border bg-card p-5">
+          <form id="generate-invoice" onSubmit={generate} className="grid gap-4 rounded-lg border bg-card p-5">
             <SectionHeading title="Generate monthly invoice" note={room ? `Previous reading: ${previous} · Rate ₹${room.electricity_rate}/unit` : "Pick a room"} />
             <Field label="Room"><select required className={sel} value={bill.room_id} onChange={(e) => setBill({ ...bill, room_id: e.target.value })}><option value="">Select room</option>{rooms.map((r) => <option key={r.id} value={r.id}>Room {r.room_number}</option>)}</select></Field>
             <Field label="Billing month"><Input type="month" required value={bill.month} onChange={(e) => setBill({ ...bill, month: e.target.value })} /></Field>
             <Field label="Current meter reading"><Input type="number" min={0} step="0.01" required value={bill.current} onChange={(e) => setBill({ ...bill, current: e.target.value })} /></Field>
             <Button disabled={busy}>Generate invoice</Button>
           </form>
-          <form onSubmit={record} className="grid gap-4 rounded-lg border bg-card p-5">
-            <SectionHeading title="Record payment" note="Cash, bank transfer or UPI. Partial payments are allowed." />
-            <Field label="Invoice"><select required className={sel} value={pay.invoice_id} onChange={(e) => setPay({ ...pay, invoice_id: e.target.value })}><option value="">Select unpaid invoice</option>{open.map((i) => <option key={i.id} value={i.id}>Room {roomName(i.room_id)} · {monthLabel(i.billing_month)} · due ₹{getInvoiceSummary(i, payments).balanceDue}</option>)}</select></Field>
-            <div className="grid gap-4 sm:grid-cols-3">
-              <Field label="Amount (₹)"><Input type="number" min={1} step="0.01" required value={pay.amount} onChange={(e) => setPay({ ...pay, amount: e.target.value })} /></Field>
-              <Field label="Method"><select className={sel} value={pay.method} onChange={(e) => setPay({ ...pay, method: e.target.value as Enums<"payment_method"> })}><option value="cash">Cash</option><option value="bank_transfer">Bank transfer</option><option value="upi">UPI</option></select></Field>
-              <Field label="Applies to"><select className={sel} value={pay.scope} onChange={(e) => setPay({ ...pay, scope: e.target.value as PaymentScope })}><option value="both">Rent first, then electricity</option><option value="rent">Rent only</option><option value="electricity">Electricity only</option></select></Field>
-            </div>
-            <Field label="Reference (optional)"><Input value={pay.ref} onChange={(e) => setPay({ ...pay, ref: e.target.value })} /></Field>
-            <Button disabled={busy}>Record payment</Button>
-          </form>
+          <div className="grid gap-4 rounded-lg border bg-card p-5">
+            <SectionHeading title="Record payment" note={open.length ? "Cash, bank transfer or UPI. Partial payments are allowed." : "Payments can only be recorded against an invoice with a balance due."} />
+            {open.length === 0 ? (
+              <EmptyState
+                title="No unpaid invoices"
+                detail={invoices.length === 0
+                  ? "Generate a monthly invoice first. Any balance due will appear here so you can record a payment."
+                  : "There are no balances due right now. New invoices with an amount due will appear here."}
+                action={<Button variant="outline" asChild><a href="#generate-invoice">Go to invoice form</a></Button>}
+              />
+            ) : (
+              <form onSubmit={record} className="grid gap-4">
+                <Field label="Invoice"><select required className={sel} value={pay.invoice_id} onChange={(e) => setPay({ ...pay, invoice_id: e.target.value })}><option value="">Select unpaid invoice</option>{open.map((i) => <option key={i.id} value={i.id}>Room {roomName(i.room_id)} · {monthLabel(i.billing_month)} · due ₹{getInvoiceSummary(i, payments).balanceDue}</option>)}</select></Field>
+                <div className="grid gap-4 sm:grid-cols-3">
+                  <Field label="Amount (₹)"><Input type="number" min={1} step="0.01" required value={pay.amount} onChange={(e) => setPay({ ...pay, amount: e.target.value })} /></Field>
+                  <Field label="Method"><select className={sel} value={pay.method} onChange={(e) => setPay({ ...pay, method: e.target.value as Enums<"payment_method"> })}><option value="cash">Cash</option><option value="bank_transfer">Bank transfer</option><option value="upi">UPI</option></select></Field>
+                  <Field label="Applies to"><select className={sel} value={pay.scope} onChange={(e) => setPay({ ...pay, scope: e.target.value as PaymentScope })}><option value="both">Rent first, then electricity</option><option value="rent">Rent only</option><option value="electricity">Electricity only</option></select></Field>
+                </div>
+                <Field label="Reference (optional)"><Input value={pay.ref} onChange={(e) => setPay({ ...pay, ref: e.target.value })} /></Field>
+                <Button disabled={busy}>Record payment</Button>
+              </form>
+            )}
+          </div>
         </div>
       ) : null}
       <SectionHeading title="Invoices" />
