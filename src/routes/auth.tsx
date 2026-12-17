@@ -89,8 +89,8 @@ function AuthPage() {
                   <div className="space-y-1.5"><Label htmlFor="phone">Phone number</Label><Input id="phone" name="phone" type="tel" autoComplete="tel" required /></div>
                 </>
               ) : null}
-              <div className="space-y-1.5"><Label htmlFor="email">Email</Label><Input id="email" name="email" type="email" autoComplete="email" required /></div>
-              <div className="space-y-1.5"><Label htmlFor="password">Password</Label><Input id="password" name="password" type="password" autoComplete={mode === "signin" ? "current-password" : "new-password"} required /></div>
+              <div className="space-y-1.5"><Label htmlFor="email">Email</Label><div className="auth-input-container"><Input id="email" name="email" type="email" autoComplete="email" required /></div></div>
+              <div className="space-y-1.5"><Label htmlFor="password">Password</Label><div className="auth-input-container"><Input id="password" name="password" type="password" autoComplete={mode === "signin" ? "current-password" : "new-password"} required /></div></div>
               <Button type="submit" className="w-full" disabled={busy}>{mode === "signin" ? "Sign in" : "Create account"}</Button>
             </form>
             <div className="my-5 flex items-center gap-3 text-xs text-muted-foreground"><span className="h-px flex-1 bg-border" />or<span className="h-px flex-1 bg-border" /></div>

@@ -237,6 +237,33 @@
   box-shadow: var(--shadow-panel);
 }
 
+.auth-input-container {
+  display: flex;
+  gap: 0.3rem;
+  border-radius: 1rem;
+  padding: 0.3rem;
+  background: linear-gradient(173deg, #23272f 0%, #14161a 100%);
+  box-shadow: 10px 10px 20px #0e1013, -10px -10px 40px #383e4b;
+}
+
+.auth-input-container input {
+  width: 100%;
+  flex-basis: 100%;
+  border: 1px solid transparent;
+  border-radius: 0.8rem;
+  padding: 1rem;
+  background: #23272f;
+  color: white;
+  box-shadow: inset 5px 5px 10px #0e1013, inset -5px -5px 10px #383e4b, 0 0 100px rgb(255 212 59 / 0%), 0 0 100px rgb(255 102 0 / 0%);
+  transition: all 0.2s ease-in-out;
+}
+
+.auth-input-container input:focus {
+  border-color: #ffd43b;
+  outline: none;
+  box-shadow: inset 0 0 10px rgb(255 102 0 / 50%), inset 0 0 10px rgb(255 212 59 / 50%), 0 0 100px rgb(255 212 59 / 50%), 0 0 100px rgb(255 102 0 / 50%);
+}
+
 .provider-google-button {
   border-color: var(--google-button-border);
   background: var(--google-button-background);
